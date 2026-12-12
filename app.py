@@ -204,7 +204,6 @@
 #     st.dataframe(filtered_df.describe().round(2), use_container_width=True)
 
 
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -212,7 +211,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix
 import plotly.express as px
-import plotly.figure_factory as ff
+import plotly.graph_objects as go
 
 # Page Configuration
 st.set_page_config(page_title="PlacementIQ - AI Career & Placement Diagnostic", page_icon="🎓", layout="wide")
@@ -708,13 +707,19 @@ elif page == "4. ML Model Performance":
 
     with col2:
         st.subheader("🎯 Confusion Matrix (Test Set)")
-        z_text = [[str(y) for y in x] for x in cm]
-        fig_cm = ff.create_annotated_heatmap(
-            z=cm, x=['Predicted: Not Placed', 'Predicted: Placed'],
-            y=['Actual: Not Placed', 'Actual: Placed'],
-            annotation_text=z_text, colorscale='Blues'
+        fig_cm = go.Figure(
+            data=go.Heatmap(
+                z=cm,
+                x=['Predicted: Not Placed', 'Predicted: Placed'],
+                y=['Actual: Not Placed', 'Actual: Placed'],
+                text=cm,
+                texttemplate="%{text}",
+                textfont={"size": 14},
+                colorscale='Blues',
+                hoverongaps=False
+            )
         )
-        fig_cm.update_layout(height=400)
+        fig_cm.update_layout(height=400, margin=dict(l=20, r=20, t=20, b=20))
         st.plotly_chart(fig_cm, use_container_width=True)
 
 # ---------------- PAGE 5: DATASET EXPLORER ----------------
@@ -736,3 +741,4 @@ elif page == "5. Student Dataset Explorer":
 
     st.subheader("📈 Dataset Statistical Overview")
     st.dataframe(filtered_df.describe().round(2), use_container_width=True)
+describe().round(2), use_container_width=True)
