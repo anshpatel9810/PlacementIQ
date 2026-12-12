@@ -741,4 +741,3 @@ elif page == "5. Student Dataset Explorer":
 
     st.subheader("📈 Dataset Statistical Overview")
     st.dataframe(filtered_df.describe().round(2), use_container_width=True)
-describe().round(2), use_container_width=True)
